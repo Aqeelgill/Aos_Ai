@@ -1,300 +1,373 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AqeelOS — 3D Autonomous USB AI</title>
-  <script src="https://tailwindcss.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>AqeelOS — Autonomous USB AI</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Outfit', sans-serif;
-      background: #03050c;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #0d1b3e 0%, #030612 58%, #090418 100%);
       color: #f8fafc;
+      line-height: 1.6;
       overflow-x: hidden;
     }
-    .mono { font-family: 'JetBrains Mono', monospace; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-    /* Animated 3D Cyber Grid */
-    .cyber-bg {
-      position: fixed; inset: 0; z-index: -2;
+    .cyber-grid {
+      position: fixed; inset: 0; z-index: -3; pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(0, 245, 212, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 245, 212, 0.07) 1px, transparent 1px);
+        linear-gradient(to right, rgba(0, 245, 212, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 245, 212, 0.06) 1px, transparent 1px);
       background-size: 42px 42px;
-      mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 85%);
-      -webkit-mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 85%);
     }
-
-    /* Glowing 3D Orbs */
     .orb {
-      position: fixed; border-radius: 50%; filter: blur(100px); z-index: -1; pointer-events: none;
-      animation: pulseOrb 9s ease-in-out infinite alternate;
+      position: fixed; border-radius: 50%; filter: blur(100px); z-index: -2; pointer-events: none;
+      animation: drift 9s ease-in-out infinite alternate;
     }
-    @keyframes pulseOrb {
-      0% { transform: scale(1) translate(0, 0); opacity: 0.45; }
-      100% { transform: scale(1.2) translate(30px, -25px); opacity: 0.75; }
-    }
-
-    /* Luxury 3D Glass Card */
-    .glass-3d {
-      background: linear-gradient(145deg, rgba(19, 29, 58, 0.78), rgba(7, 11, 24, 0.94));
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(0, 245, 212, 0.28);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.2);
-      transform-style: preserve-3d;
-      transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .glass-3d:hover {
-      border-color: #00f5d4;
-      box-shadow: 0 30px 75px rgba(0, 245, 212, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    .orb-1 { width: 280px; height: 280px; background: rgba(0, 245, 212, 0.26); top: -60px; left: -60px; }
+    .orb-2 { width: 320px; height: 320px; background: rgba(168, 85, 247, 0.28); bottom: -80px; right: -60px; animation-delay: -4s; }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -25px) scale(1.15); }
     }
 
-    /* Continuous 3D Floating Animation */
-    .levitate { animation: float3D 4.8s ease-in-out infinite; }
-    .levitate-fast { animation: float3D 3.6s ease-in-out 0.8s infinite; }
-    @keyframes float3D {
+    /* Background SVG Logo Watermark */
+    .bg-watermark {
+      position: fixed; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 35vh; height: 35vh;
+      z-index: -1; pointer-events: none; opacity: 0.07;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Responsive Toggle Navbar */
+    header { position: sticky; top: 12px; z-index: 50; padding: 0 14px; }
+    .nav-shell {
+      max-width: 1090px; margin: 0 auto;
+      background: rgba(10, 16, 36, 0.85);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      border-radius: 18px; padding: 12px 18px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    }
+    .nav-top { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 900; font-size: 1.15rem; }
+    .nav-links { display: none; gap: 24px; align-items: center; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: #00f5d4; }
+    .menu-toggle {
+      background: rgba(0, 245, 212, 0.14); border: 1px solid rgba(0, 245, 212, 0.4);
+      color: #00f5d4; border-radius: 10px; padding: 7px 12px; font-size: 1.1rem; cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none; flex-direction: column; gap: 12px;
+      padding-top: 14px; margin-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { color: #e2e8f0; text-decoration: none; font-weight: 700; font-size: 0.92rem; padding: 6px 4px; }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .menu-toggle { display: none; }
+      .mobile-drawer { display: none !important; }
+    }
+
+    /* Buttons */
+    .btn-neon {
+      display: inline-block; text-decoration: none; font-weight: 800; font-size: 0.9rem;
+      padding: 13px 24px; border-radius: 14px; color: #020617;
+      background: linear-gradient(135deg, #00f5d4 0%, #00bbf9 55%, #9b5de5 100%);
+      box-shadow: 0 0 28px rgba(0, 245, 212, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-neon:hover { transform: translateY(-2px); box-shadow: 0 0 42px rgba(0, 245, 212, 0.8); }
+    .btn-outline {
+      display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+      padding: 13px 24px; border-radius: 14px; color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(0, 245, 212, 0.35);
+    }
+    /* Hero & 3D Floating USB */
+    .hero { padding: 48px 0 38px; display: grid; grid-template-columns: 1fr; gap: 38px; align-items: center; }
+    @media (min-width: 900px) { .hero { grid-template-columns: 1.1fr 0.9fr; padding: 70px 0 52px; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(0, 245, 212, 0.12); border: 1px solid rgba(0, 245, 212, 0.38);
+      color: #5eead4; font-size: 0.72rem; font-weight: 800; margin-bottom: 16px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #00f5d4; box-shadow: 0 0 10px #00f5d4; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.08; margin-bottom: 16px; }
+    .grad {
+      background: linear-gradient(90deg, #00f5d4, #00bbf9, #c77dff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-p { color: #cbd5e1; font-size: 1rem; margin-bottom: 24px; max-width: 530px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .usb-stage { perspective: 1100px; display: flex; justify-content: center; }
+    .usb-float { width: 100%; max-width: 395px; animation: levitate 4.8s ease-in-out infinite; }
+    @keyframes levitate {
       0%, 100% { transform: translateY(0px) rotateX(4deg) rotateY(-4deg); }
-      50% { transform: translateY(-16px) rotateX(-3deg) rotateY(5deg); }
+      50% { transform: translateY(-14px) rotateX(-3deg) rotateY(4deg); }
+    }
+    .usb-plug {
+      width: 108px; height: 32px; margin: 0 auto;
+      background: linear-gradient(90deg, #94a3b8, #f1f5f9, #64748b);
+      border-radius: 10px 10px 0 0; border: 1px solid #fff;
+      display: flex; align-items: center; justify-content: space-around; padding: 0 18px;
+    }
+    .usb-hole { width: 14px; height: 9px; background: #0f172a; border-radius: 2px; }
+    .usb-body {
+      background: linear-gradient(150deg, rgba(20, 31, 64, 0.88), rgba(7, 11, 24, 0.96));
+      border: 2px solid rgba(0, 245, 212, 0.55); border-radius: 24px; padding: 22px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), 0 0 38px rgba(0, 245, 212, 0.22);
+    }
+    .spec-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 12px; margin-bottom: 8px;
+      background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.78rem;
     }
 
-    .text-neon {
-      background: linear-gradient(90deg, #00f5d4 0%, #00bbf9 50%, #c77dff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    /* Sections, Cards & Terminal */
+    .section { padding: 36px 0; }
+    .sec-title { font-size: clamp(1.65rem, 3.8vw, 2.5rem); font-weight: 900; text-align: center; margin-bottom: 10px; }
+    .sec-sub { text-align: center; color: #94a3b8; font-size: 0.94rem; margin-bottom: 28px; }
+    .glass-card {
+      background: linear-gradient(150deg, rgba(19, 29, 58, 0.78), rgba(7, 11, 24, 0.94));
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      border-radius: 22px; padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .glass-card:hover { transform: translateY(-5px); border-color: #00f5d4; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .cmd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
+    @media (min-width: 640px) { .cmd-grid { grid-template-columns: repeat(4, 1fr); } }
+    .cmd-btn {
+      cursor: pointer; padding: 11px 10px; border-radius: 12px; font-weight: 700; font-size: 0.78rem;
+      background: rgba(0, 245, 212, 0.12); border: 1px solid rgba(0, 245, 212, 0.38); color: #5eead4;
+    }
+    .term-out {
+      padding: 16px; border-radius: 14px; background: rgba(2, 6, 23, 0.9);
+      border: 1px solid rgba(0, 245, 212, 0.32); color: #a7f3d0; font-size: 0.82rem; min-height: 78px;
     }
 
-    .btn-glow {
-      background: linear-gradient(135deg, #00f5d4 0%, #00bbf9 55%, #8b5cf6 100%);
-      color: #020617;
-      box-shadow: 0 0 30px rgba(0, 245, 212, 0.55);
-      transition: all 0.25s ease;
-    }
-    .btn-glow:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 0 50px rgba(0, 245, 212, 0.9);
-    }
+    .tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; color: #00f5d4; display: block; margin-bottom: 6px; }
+    .card-h { font-size: 1.18rem; font-weight: 800; margin-bottom: 8px; color: #fff; }
+    .card-p { font-size: 0.88rem; color: #cbd5e1; }
+    .plan-featured { border: 2px solid #00f5d4; box-shadow: 0 0 38px rgba(0, 245, 212, 0.22); }
+    .full-btn { display: block; text-align: center; margin-top: 18px; width: 100%; }
 
-    /* Scroll Pop-In */
-    .reveal { opacity: 0; transform: translateY(35px); transition: all 0.7s ease-out; }
-    .reveal.show { opacity: 1; transform: translateY(0); }
+    /* Contact Us Box */
+    .contact-card { max-width: 720px; margin: 0 auto; text-align: center; border: 1.5px solid rgba(0, 245, 212, 0.45); }
+    .num-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 22px 0; }
+    @media (min-width: 600px) { .num-grid { grid-template-columns: 1fr 1fr; } }
+    .num-pill { padding: 16px; border-radius: 16px; background: rgba(2, 6, 23, 0.82); border: 1px solid rgba(0, 245, 212, 0.32); }
+    .num-label { font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 4px; }
+    .num-val { font-size: 1.15rem; font-weight: 800; color: #00f5d4; text-decoration: none; }
+    footer { margin-top: 44px; padding: 26px 16px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8; font-size: 0.82rem; }
   </style>
 </head>
-<body class="antialiased">
+<body>
+  <div class="cyber-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
 
-  <div class="cyber-bg"></div>
-  <div class="orb w-80 h-80 bg-teal-400 top-[-40px] left-[-60px]"></div>
-  <div class="orb w-96 h-96 bg-purple-600 bottom-[-60px] right-[-60px]" style="animation-delay: -4s;"></div>
+  <svg class="bg-watermark" viewBox="0 0 200 200" fill="none" xmlns="http://w3.org">
+    <defs>
+      <linearGradient id="wmGrad" x1="0" y1="0" x2="200" y2="200">
+        <stop offset="0%" stop-color="#00f5d4"/>
+        <stop offset="100%" stop-color="#9b5de5"/>
+      </linearGradient>
+    </defs>
+    <polygon points="100,12 182,58 182,142 100,188 18,142 18,58" stroke="url(#wmGrad)" stroke-width="8"/>
+    <path d="M100 48L142 146H122L113 123H87L78 146H58L100 48ZM93 106H107L100 86L93 106Z" fill="url(#wmGrad)"/>
+  </svg>
 
-  <!-- Navbar -->
-  <header class="sticky top-3 z-50 px-3 sm:px-6">
-    <div class="max-w-6xl mx-auto glass-3d rounded-2xl px-4 sm:px-6 h-14 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-teal-300 to-purple-500 flex items-center justify-center font-black text-slate-950 shadow-lg">A</span>
-        <span class="font-extrabold text-lg tracking-tight">Aqeel<span class="text-teal-300">OS</span></span>
+  <header>
+    <div class="nav-shell">
+      <div class="nav-top">
+        <a href="#" class="brand">
+          <svg width="34" height="34" viewBox="0 0 200 200" fill="none">
+            <rect width="200" height="200" rx="48" fill="url(#wmGrad)"/>
+            <path d="M100 44L146 152H124L114 127H86L76 152H54L100 44ZM92 108H108L100 86L92 108Z" fill="#030712"/>
+          </svg>
+          <span>Aqeel<span style="color:#00f5d4;">OS</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#demo">Live Demo</a>
+          <a href="#plans">Licenses</a>
+          <a href="#contact" class="btn-neon" style="padding: 8px 16px; font-size: 0.8rem; color:#020617;">Contact Us</a>
+        </nav>
+        <button class="menu-toggle" onclick="toggleNav()" aria-label="Menu">☰</button>
       </div>
-      <a href="#plans" class="btn-glow px-4 py-2 rounded-xl text-xs font-black tracking-wide">Get USB Key</a>
+      <div id="mobileMenu" class="mobile-drawer">
+        <a href="#features" onclick="toggleNav()">3D Features</a>
+        <a href="#demo" onclick="toggleNav()">Live Agent Preview</a>
+        <a href="#plans" onclick="toggleNav()">License Tiers</a>
+        <a href="#contact" onclick="toggleNav()" style="color:#00f5d4;">Contact Us (Direct Call)</a>
+      </div>
     </div>
   </header>
-  <!-- Hero Section with Floating 3D Hardware -->
-  <section class="pt-12 pb-16 px-4 sm:px-6 max-w-7xl mx-auto">
-    <div class="grid lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-400/15 border border-teal-300/40 text-teal-200 text-xs font-bold">
-          <span class="w-2 h-2 rounded-full bg-teal-300 animate-ping"></span>
-          PLUG &amp; PLAY AUTONOMOUS AI USB
-        </div>
-
-        <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.08]">
-          Your Entire AI Studio.<br/>
-          <span class="text-neon">Inside One USB.</span>
-        </h1>
-
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-          Plug into any Windows 8, 10, or 11 PC and launch <strong>Hermes Offline+Cloud AI</strong>, <strong>Mobile Telegram Remote</strong>, and <strong>12-Min YouTube Copyright Shield</strong>—with AES-256 RAM security.
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge"><span class="dot"></span> PLUG &amp; PLAY AUTONOMOUS AI USB</div>
+        <h1>Your Entire AI Studio.<br/><span class="grad">Inside One USB.</span></h1>
+        <p class="hero-p">
+          Plug into any Windows 8, 10, or 11 PC and launch <strong>Hermes Offline+Cloud AI</strong>, <strong>Mobile Telegram Remote</strong>, and <strong>12-Min YouTube Copyright Shield</strong>—protected by AES-256 RAM security.
         </p>
-
-        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-          <a href="#plans" class="btn-glow px-8 py-4 rounded-2xl font-black text-sm sm:text-base text-center">Order USB Build</a>
-          <a href="#demo" class="glass-3d px-8 py-4 rounded-2xl font-bold text-sm sm:text-base text-center">Test Live Terminal</a>
+        <div class="btn-group">
+          <a href="#contact" class="btn-neon">Direct Call Order</a>
+          <a href="#demo" class="btn-outline">Test Live Terminal</a>
         </div>
       </div>
 
-      <!-- 3D Floating Hardware USB Visual -->
-      <div class="lg:col-span-6 relative flex flex-col items-center" style="perspective: 1200px;">
-        <div class="levitate-fast px-4 py-1.5 rounded-full glass-3d text-xs font-bold text-emerald-300 mb-3">
-          ● AES-256 RAM-Only Execution
-        </div>
-
-        <div class="levitate w-full max-w-md">
-          <!-- USB Metallic Connector -->
-          <div class="w-28 h-9 mx-auto bg-gradient-to-r from-slate-400 via-slate-100 to-slate-400 rounded-t-xl border-x border-t border-white flex items-center justify-around px-4 shadow-inner">
-            <span class="w-3.5 h-2.5 bg-slate-900 rounded-sm"></span>
-            <span class="w-3.5 h-2.5 bg-slate-900 rounded-sm"></span>
-          </div>
-          <!-- USB Neon Body -->
-          <div class="glass-3d rounded-3xl p-6 sm:p-7 border-2 border-teal-300/60 relative overflow-hidden">
-            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+      <div class="usb-stage">
+        <div class="usb-float">
+          <div class="usb-plug"><span class="usb-hole"></span><span class="usb-hole"></span></div>
+          <div class="usb-body">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:14px; margin-bottom:14px;">
               <div>
-                <div class="text-[11px] mono text-teal-300">HARDWARE EDITION</div>
-                <div class="text-xl font-black">AQEELOS USB PRO</div>
+                <div class="mono" style="font-size:0.68rem; color:#00f5d4;">HARDWARE EDITION</div>
+                <div style="font-weight:900; font-size:1.15rem;">AQEELOS USB PRO</div>
               </div>
-              <span class="px-3 py-1 rounded-lg bg-teal-400/20 border border-teal-300/40 text-teal-200 mono text-xs font-bold">v4.2 AI</span>
+              <span class="mono" style="padding:4px 10px; border-radius:8px; background:rgba(0,245,212,0.16); color:#5eead4; font-size:0.75rem; font-weight:700;">v4.2 AI</span>
             </div>
-
-            <div class="space-y-2.5 mono text-xs">
-              <div class="p-3 rounded-xl bg-black/60 border border-white/10 flex justify-between">
-                <span class="text-slate-400">Digital HWID</span>
-                <span class="text-teal-300 font-bold">AQL-98X4-PRO-2026</span>
-              </div>
-              <div class="p-3 rounded-xl bg-black/60 border border-white/10 flex justify-between">
-                <span class="text-slate-400">AI Core</span>
-                <span class="text-purple-300 font-bold">Ollama + Groq Hybrid</span>
-              </div>
-              <div class="p-3 rounded-xl bg-black/60 border border-white/10 flex justify-between">
-                <span class="text-slate-400">Remote Bridge</span>
-                <span class="text-emerald-300 font-bold">Telegram Zero-VPS</span>
-              </div>
-              <div class="p-3 rounded-xl bg-black/60 border border-white/10 flex justify-between">
-                <span class="text-slate-400">YouTube Engine</span>
-                <span class="text-amber-300 font-bold">12m Copyright Shield</span>
-              </div>
-            </div>
+            <div class="spec-row mono"><span style="color:#94a3b8;">Digital HWID</span><span style="color:#00f5d4; font-weight:700;">AQL-98X4-PRO-2026</span></div>
+            <div class="spec-row mono"><span style="color:#94a3b8;">AI Core</span><span style="color:#c084fc; font-weight:700;">Ollama + Groq Hybrid</span></div>
+            <div class="spec-row mono"><span style="color:#94a3b8;">Remote Bridge</span><span style="color:#34d399; font-weight:700;">Telegram Zero-VPS</span></div>
+            <div class="spec-row mono" style="margin-bottom:0;"><span style="color:#94a3b8;">YouTube Engine</span><span style="color:#fbbf24; font-weight:700;">12m Copyright Shield</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Live Interactive Simulator -->
-  <section id="demo" class="py-12 px-4 sm:px-6 max-w-5xl mx-auto reveal">
-    <div class="glass-3d rounded-3xl p-6 sm:p-9">
-      <h2 class="text-2xl sm:text-3xl font-black mb-2">Live <span class="text-neon">Telegram Remote</span> Preview</h2>
-      <p class="text-slate-400 text-xs sm:text-sm mb-5">Tap any mobile command below to see the USB agent execute it live:</p>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-        <button onclick="runCmd('yt')" class="p-3 rounded-xl bg-teal-400/15 hover:bg-teal-400/35 border border-teal-300/40 text-teal-200 mono text-xs font-bold transition">/yt_upload</button>
-        <button onclick="runCmd('ai')" class="p-3 rounded-xl bg-purple-500/15 hover:bg-purple-500/35 border border-purple-400/40 text-purple-200 mono text-xs font-bold transition">/hermes_ai</button>
-        <button onclick="runCmd('tb')" class="p-3 rounded-xl bg-amber-400/15 hover:bg-amber-400/35 border border-amber-300/40 text-amber-200 mono text-xs font-bold transition">/sort_4tb</button>
-        <button onclick="runCmd('sec')" class="p-3 rounded-xl bg-emerald-400/15 hover:bg-emerald-400/35 border border-emerald-300/40 text-emerald-200 mono text-xs font-bold transition">/aes_lock</button>
-      </div>
-
-      <div id="termBox" class="mono text-xs sm:text-sm p-4 rounded-2xl bg-black/80 border border-teal-400/30 text-teal-200 min-h-[95px]">
-        &gt; [Ready] Tap any button above to test how your phone controls your Windows PC...
-      </div>
-    </div>
-  </section>
-  <!-- 6 Floating 3D Feature Cards -->
-  <section class="py-14 px-4 sm:px-6 max-w-7xl mx-auto">
-    <h2 class="text-3xl sm:text-5xl font-black text-center mb-12 reveal">6 Engines. <span class="text-neon">One Flash Drive.</span></h2>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
-        <span class="mono text-xs font-bold text-teal-300">01 // DUAL AI</span>
-        <h3 class="text-xl font-extrabold">Offline Ollama + Groq</h3>
-        <p class="text-slate-300 text-sm">Works 100% offline with local Llama 3.1 and switches to ultra-fast Groq Cloud when online.</p>
-      </div>
-
-      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
-        <span class="mono text-xs font-bold text-purple-300">02 // ZERO SERVER</span>
-        <h3 class="text-xl font-extrabold">Telegram Mobile Control</h3>
-        <p class="text-slate-300 text-sm">No paid VPS or hosting required. Direct polling lets you run PC tasks from your phone anywhere.</p>
-      </div>
-
-      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
-        <span class="mono text-xs font-bold text-rose-300">03 // AUTO YOUTUBE</span>
-        <h3 class="text-xl font-extrabold">12-Min Copyright Shield</h3>
-        <p class="text-slate-300 text-sm">Uploads Private first for 12-minute copyright verification, merges via FFmpeg, and adds auto-subscribe links.</p>
-      </div>
-
-      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
-        <span class="mono text-xs font-bold text-amber-300">04 // SMART VAULT</span>
-        <h3 class="text-xl font-extrabold">7-Category TB Storage</h3>
-        <p class="text-slate-300 text-sm">Auto-detects your largest 2TB–4TB drive and sorts Drama, Movies, WebSeries, Tech &amp; Courses.</p>
-      </div>
-
-      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
-        <span class="mono text-xs font-bold text-emerald-300">05 // MILITARY VAULT</span>
-        <h3 class="text-xl font-extrabold">AES-256 RAM Execution</h3>
-        <p class="text-slate-300 text-sm">Locked to USB serial + PC HWID. Code decrypts strictly in RAM—never exposed on hard drive.</p>
-      </div>
-
-      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
-        <span class="mono text-xs font-bold text-sky-300">06 // UNIVERSAL OS</span>
-        <h3 class="text-xl font-extrabold">Windows 8, 10 &amp; 11 Ready</h3>
-        <p class="text-slate-300 text-sm">Zero DLL errors—runs smoothly even on older Windows 8 Pro laptops with an offline setup portal.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- License Plans -->
-  <section id="plans" class="py-14 px-4 sm:px-6 max-w-6xl mx-auto reveal">
-    <h2 class="text-3xl sm:text-5xl font-black text-center mb-10">Activate <span class="text-neon">Your License</span></h2>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="glass-3d tilt-card rounded-3xl p-7 flex flex-col justify-between">
-        <div>
-          <span class="mono text-xs text-teal-300 font-bold">TRIAL</span>
-          <h3 class="text-2xl font-black mt-1">3-Day Test Pass</h3>
-          <p class="text-slate-400 text-sm mt-2">Test full AI &amp; YouTube automation on your own USB drive.</p>
+    <section id="demo" class="section">
+      <div class="glass-card">
+        <h2 class="sec-title" style="text-align:left;">Live <span class="grad">Telegram Remote</span> Preview</h2>
+        <p style="color:#94a3b8; font-size:0.88rem;">Tap any mobile command below to see the USB agent execute it live:</p>
+        <div class="cmd-grid">
+          <button class="cmd-btn mono" onclick="runCmd('yt')">/yt_upload</button>
+          <button class="cmd-btn mono" onclick="runCmd('ai')">/hermes_ai</button>
+          <button class="cmd-btn mono" onclick="runCmd('tb')">/sort_4tb</button>
+          <button class="cmd-btn mono" onclick="runCmd('sec')">/aes_lock</button>
         </div>
-        <a href="https://wa.me" target="_blank" class="mt-6 w-full py-3 rounded-xl border border-teal-300/50 text-teal-200 font-bold text-xs text-center hover:bg-teal-400/15 transition">Get 3-Day Trial</a>
-      </div>
-
-      <div class="glass-3d tilt-card rounded-3xl p-7 border-2 border-teal-300 flex flex-col justify-between">
-        <div>
-          <span class="mono text-xs text-purple-300 font-bold">MOST POPULAR</span>
-          <h3 class="text-2xl font-black mt-1">Creator Pro (6M / 1Y)</h3>
-          <p class="text-slate-300 text-sm mt-2">Full YouTube Copyright Shield, 4TB Auto-Vault &amp; priority updates.</p>
+        <div id="termBox" class="term-out mono">
+          &gt; [Ready] Tap any button above to test how your phone controls your Windows PC...
         </div>
-        <a href="https://wa.me" target="_blank" class="btn-glow mt-6 w-full py-3.5 rounded-xl font-black text-xs text-center">Order on WhatsApp</a>
       </div>
+    </section>
 
-      <div class="glass-3d tilt-card rounded-3xl p-7 flex flex-col justify-between">
-        <div>
-          <span class="mono text-xs text-amber-300 font-bold">UNLIMITED</span>
-          <h3 class="text-2xl font-black mt-1">Lifetime Master USB</h3>
-          <p class="text-slate-400 text-sm mt-2">Permanent HMAC passkey + optional pre-loaded high-speed USB.</p>
+    <section id="features" class="section">
+      <h2 class="sec-title">6 Engines. <span class="grad">One Flash Drive.</span></h2>
+      <p class="sec-sub">Everything packed inside a portable, hardware-locked USB workstation.</p>
+      <div class="grid-3">
+        <div class="glass-card">
+          <span class="tag mono">01 // DUAL AI</span>
+          <h3 class="card-h">Offline Ollama + Groq</h3>
+          <p class="card-p">Works 100% offline with local Llama 3.1 and switches to ultra-fast Groq Cloud when online.</p>
         </div>
-        <a href="https://t.me" target="_blank" class="mt-6 w-full py-3 rounded-xl border border-purple-400/50 text-purple-200 font-bold text-xs text-center hover:bg-purple-500/20 transition">Message on Telegram</a>
+        <div class="glass-card">
+          <span class="tag mono">02 // ZERO SERVER</span>
+          <h3 class="card-h">Telegram Mobile Control</h3>
+          <p class="card-p">No paid VPS or hosting required. Direct polling lets you run PC tasks from your phone anywhere.</p>
+        </div>
+        <div class="glass-card">
+          <span class="tag mono">03 // AUTO YOUTUBE</span>
+          <h3 class="card-h">12-Min Copyright Shield</h3>
+          <p class="card-p">Uploads Private first for 12-minute copyright verification, merges via FFmpeg, and adds auto-subscribe links.</p>
+        </div>
+        <div class="glass-card">
+          <span class="tag mono">04 // SMART VAULT</span>
+          <h3 class="card-h">7-Category TB Storage</h3>
+          <p class="card-p">Auto-detects your largest 2TB–4TB drive and sorts Drama, Movies, WebSeries, Tech &amp; Courses.</p>
+        </div>
+        <div class="glass-card">
+          <span class="tag mono">05 // MILITARY VAULT</span>
+          <h3 class="card-h">AES-256 RAM Execution</h3>
+          <p class="card-p">Locked to USB serial + PC HWID. Code decrypts strictly in RAM—never exposed on hard drive.</p>
+        </div>
+        <div class="glass-card">
+          <span class="tag mono">06 // UNIVERSAL OS</span>
+          <h3 class="card-h">Windows 8, 10 &amp; 11 Ready</h3>
+          <p class="card-p">Zero DLL errors—launches smoothly even on older Windows 8 Pro laptops with an offline setup portal.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="py-10 px-4 text-center text-xs text-slate-400 border-t border-white/10">
-    <p class="font-bold text-white text-sm mb-1">AqeelOS USB Agent — Engineered by Aqeel Gill</p>
-    <p>WhatsApp: +92 320 2080397 &bull; Telegram: @AqeelOS_Support</p>
+    <section id="plans" class="section">
+      <h2 class="sec-title">Activate <span class="grad">Your License</span></h2>
+      <p class="sec-sub">Instant HMAC-SHA256 Digital Passkey activation for your USB Digital ID.</p>
+      <div class="grid-3">
+        <div class="glass-card">
+          <span class="tag mono">TRIAL</span>
+          <h3 class="card-h">3-Day Test Pass</h3>
+          <p class="card-p">Test full AI &amp; YouTube automation on your own USB drive before upgrading.</p>
+          <a href="#contact" class="btn-outline full-btn">Request 3-Day Trial</a>
+        </div>
+        <div class="glass-card plan-featured">
+          <span class="tag mono" style="color:#c084fc;">MOST POPULAR</span>
+          <h3 class="card-h">Creator Pro (6M / 1Y)</h3>
+          <p class="card-p">Full YouTube Copyright Shield, 4TB Auto-Vault &amp; priority updates.</p>
+          <a href="#contact" class="btn-neon full-btn">Get Creator Pro</a>
+        </div>
+        <div class="glass-card">
+          <span class="tag mono" style="color:#fbbf24;">UNLIMITED</span>
+          <h3 class="card-h">Lifetime Master USB</h3>
+          <p class="card-p">Permanent HMAC passkey + optional pre-loaded high-speed USB drive.</p>
+          <a href="#contact" class="btn-outline full-btn">Order Lifetime USB</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="glass-card contact-card">
+        <span class="tag mono">DIRECT ACTIVATION DESK</span>
+        <h2 class="sec-title" style="margin-bottom:8px;">Contact <span class="grad">Us</span></h2>
+        <p style="color:#cbd5e1; font-size:0.92rem;">For USB orders, Digital ID passkeys, and direct support, call us directly:</p>
+
+        <div class="num-grid">
+          <div class="num-pill">
+            <span class="num-label">International Format</span>
+            <a href="tel:+923202080397" class="num-val mono">+92 320 2080397</a>
+          </div>
+          <div class="num-pill">
+            <span class="num-label">Local Format (Pakistan)</span>
+            <a href="tel:03202080397" class="num-val mono">0320-2080397</a>
+          </div>
+        </div>
+
+        <a href="tel:+923202080397" class="btn-neon" style="width:100%; max-width:340px;">Direct Call Now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="color:#fff; font-weight:800; font-size:0.95rem; margin-bottom:4px;">AqeelOS USB Agent — Engineered by Aqeel Gill</p>
+    <p>Direct Call: +92 320 2080397 &bull; 0320-2080397</p>
   </footer>
 
   <script>
+    function toggleNav() {
+      var m = document.getElementById('mobileMenu');
+      m.classList.toggle('open');
+    }
     function runCmd(c) {
-      const t = document.getElementById('termBox');
-      const m = {
-        yt: '&gt; [Telegram] /yt_upload -&gt; FFmpeg rendering complete -&gt; Uploaded Private (12-Min Copyright Shield ON).',
-        ai: '&gt; [Telegram] /hermes_ai -&gt; Local Ollama active -&gt; Viral script, hook &amp; SEO tags generated offline.',
-        tb: '&gt; [Telegram] /sort_4tb -&gt; Drive D:\\ (4TB) scanned -&gt; 24 videos sorted into Tech, Drama &amp; Courses.',
-        sec: '&gt; [Security] USB Serial + PC HWID verified -&gt; AES-256 payload running 100% in volatile RAM.'
+      var t = document.getElementById('termBox');
+      var m = {
+        yt: '> [Telegram] /yt_upload -> FFmpeg rendering complete -> Uploaded Private (12-Min Copyright Shield ON).',
+        ai: '> [Telegram] /hermes_ai -> Local Ollama active -> Viral script, hook & SEO tags generated offline.',
+        tb: '> [Telegram] /sort_4tb -> Drive D:\\ (4TB) scanned -> 24 videos sorted into Tech, Drama & Courses.',
+        sec: '> [Security] USB Serial + PC HWID verified -> AES-256 payload running 100% in volatile RAM.'
       };
       t.innerHTML = m[c];
     }
-
-    document.querySelectorAll('.tilt-card').forEach(el => {
-      el.addEventListener('mousemove', e => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-6px)`;
-      });
-      el.addEventListener('mouseleave', () => {
-        el.style.transform = 'perspective(800px) rotateY(0) rotateX(0) translateY(0)';
-      });
-    });
-
-    const obs = new IntersectionObserver(es => {
-      es.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   </script>
 </body>
 </html>
