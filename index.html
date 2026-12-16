@@ -3,279 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AqeelOS USB Agent — Portable Autonomous AI Workstation</title>
+  <title>AqeelOS — 3D Autonomous USB AI</title>
   <script src="https://tailwindcss.com"></script>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --bg-deep: #040711;
-      --cyan-neon: #00f2fe;
-      --purple-neon: #a855f7;
-    }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-deep);
+      font-family: 'Outfit', sans-serif;
+      background: #03050c;
       color: #f8fafc;
       overflow-x: hidden;
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Animated 3D Cyber Grid */
+    .cyber-bg {
+      position: fixed; inset: 0; z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(0, 245, 212, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 245, 212, 0.07) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 85%);
+    }
+
+    /* Glowing 3D Orbs */
     .orb {
-      position: fixed;
-      border-radius: 9999px;
-      filter: blur(110px);
-      z-index: -1;
-      opacity: 0.35;
-      animation: floatOrb 14s ease-in-out infinite alternate;
+      position: fixed; border-radius: 50%; filter: blur(100px); z-index: -1; pointer-events: none;
+      animation: pulseOrb 9s ease-in-out infinite alternate;
     }
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, -30px) scale(1.12); }
+    @keyframes pulseOrb {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.45; }
+      100% { transform: scale(1.2) translate(30px, -25px); opacity: 0.75; }
     }
-    .neo-card {
-      background: linear-gradient(145deg, rgba(17, 25, 48, 0.78), rgba(8, 12, 26, 0.92));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(0, 242, 254, 0.18);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    /* Luxury 3D Glass Card */
+    .glass-3d {
+      background: linear-gradient(145deg, rgba(19, 29, 58, 0.78), rgba(7, 11, 24, 0.94));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 245, 212, 0.28);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.2);
       transform-style: preserve-3d;
       transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .neo-card:hover {
-      border-color: rgba(0, 242, 254, 0.55);
-      box-shadow: 0 25px 60px rgba(0, 242, 254, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    .glass-3d:hover {
+      border-color: #00f5d4;
+      box-shadow: 0 30px 75px rgba(0, 245, 212, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
     }
-    .usb-3d-stage { perspective: 1200px; }
-    .usb-drive {
-      transform: rotateY(-14deg) rotateX(8deg);
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: -20px 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 242, 254, 0.25);
+
+    /* Continuous 3D Floating Animation */
+    .levitate { animation: float3D 4.8s ease-in-out infinite; }
+    .levitate-fast { animation: float3D 3.6s ease-in-out 0.8s infinite; }
+    @keyframes float3D {
+      0%, 100% { transform: translateY(0px) rotateX(4deg) rotateY(-4deg); }
+      50% { transform: translateY(-16px) rotateX(-3deg) rotateY(5deg); }
     }
-    .usb-3d-stage:hover .usb-drive {
-      transform: rotateY(-3deg) rotateX(2deg) translateY(-6px);
-    }
-    .gradient-text {
-      background: linear-gradient(90deg, #00f2fe 0%, #4facfe 45%, #c084fc 100%);
+
+    .text-neon {
+      background: linear-gradient(90deg, #00f5d4 0%, #00bbf9 50%, #c77dff 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .btn-neon {
-      background: linear-gradient(135deg, #00f2fe 0%, #3b82f6 100%);
-      color: #030712;
-      box-shadow: 0 0 28px rgba(0, 242, 254, 0.45);
+
+    .btn-glow {
+      background: linear-gradient(135deg, #00f5d4 0%, #00bbf9 55%, #8b5cf6 100%);
+      color: #020617;
+      box-shadow: 0 0 30px rgba(0, 245, 212, 0.55);
       transition: all 0.25s ease;
     }
-    .btn-neon:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 0 42px rgba(0, 242, 254, 0.75);
+    .btn-glow:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 50px rgba(0, 245, 212, 0.9);
     }
+
+    /* Scroll Pop-In */
+    .reveal { opacity: 0; transform: translateY(35px); transition: all 0.7s ease-out; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
-<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+<body class="antialiased">
 
-  <div class="orb w-96 h-96 bg-cyan-500 top-[-60px] left-[-80px]"></div>
-  <div class="orb w-[28rem] h-[28rem] bg-purple-600 bottom-[-100px] right-[-80px]" style="animation-delay: -5s;"></div>
+  <div class="cyber-bg"></div>
+  <div class="orb w-80 h-80 bg-teal-400 top-[-40px] left-[-60px]"></div>
+  <div class="orb w-96 h-96 bg-purple-600 bottom-[-60px] right-[-60px]" style="animation-delay: -4s;"></div>
 
-  <header class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/75 border-b border-cyan-500/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-extrabold text-slate-950 shadow-lg shadow-cyan-500/30">A</div>
-        <span class="font-extrabold text-lg tracking-tight">AqeelOS <span class="text-cyan-400">USB Agent</span></span>
+  <!-- Navbar -->
+  <header class="sticky top-3 z-50 px-3 sm:px-6">
+    <div class="max-w-6xl mx-auto glass-3d rounded-2xl px-4 sm:px-6 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-teal-300 to-purple-500 flex items-center justify-center font-black text-slate-950 shadow-lg">A</span>
+        <span class="font-extrabold text-lg tracking-tight">Aqeel<span class="text-teal-300">OS</span></span>
       </div>
-      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300 font-medium">
-        <a href="#features" class="hover:text-cyan-400 transition">Core Engine</a>
-        <a href="#workflow" class="hover:text-cyan-400 transition">Plug &amp; Play</a>
-        <a href="#contact" class="hover:text-cyan-400 transition">Activation</a>
-      </nav>
-      <a href="#contact" class="btn-neon px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">Get License Key</a>
+      <a href="#plans" class="btn-glow px-4 py-2 rounded-xl text-xs font-black tracking-wide">Get USB Key</a>
     </div>
   </header>
-
-  <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <!-- Hero Section with Floating 3D Hardware -->
+  <section class="pt-12 pb-16 px-4 sm:px-6 max-w-7xl mx-auto">
     <div class="grid lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-          PLUG-AND-PLAY AUTONOMOUS AI WORKSTATION (WIN 8 / 10 / 11)
+      <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-400/15 border border-teal-300/40 text-teal-200 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-teal-300 animate-ping"></span>
+          PLUG &amp; PLAY AUTONOMOUS AI USB
         </div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.08]">
           Your Entire AI Studio.<br/>
-          <span class="gradient-text">Inside One USB Drive.</span>
+          <span class="text-neon">Inside One USB.</span>
         </h1>
-        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-          Plug into any Windows PC and launch <strong>Hermes Autonomous AI</strong>, zero-server <strong>Telegram Remote Control</strong>, <strong>12-Minute YouTube Copyright Shield</strong>, and <strong>Smart Multi-TB Storage</strong>—with military-grade AES-256 RAM-only protection.
+
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+          Plug into any Windows 8, 10, or 11 PC and launch <strong>Hermes Offline+Cloud AI</strong>, <strong>Mobile Telegram Remote</strong>, and <strong>12-Min YouTube Copyright Shield</strong>—with AES-256 RAM security.
         </p>
-        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-          <a href="#contact" class="btn-neon w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base text-center">Activate USB License</a>
-          <a href="#features" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base border border-slate-700 bg-slate-900/60 hover:border-cyan-400/50 transition text-center">Explore Architecture</a>
-        </div>
-        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
-          <div>
-            <div class="text-xl sm:text-2xl font-extrabold text-cyan-400">0 Cloud</div>
-            <div class="text-xs text-slate-400">Direct PC Polling</div>
-          </div>
-          <div>
-            <div class="text-xl sm:text-2xl font-extrabold text-purple-400">AES-256</div>
-            <div class="text-xs text-slate-400">RAM-Only Execution</div>
-          </div>
-          <div>
-            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">Win 8–11</div>
-            <div class="text-xs text-slate-400">Native Zero-DLL UI</div>
-          </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <a href="#plans" class="btn-glow px-8 py-4 rounded-2xl font-black text-sm sm:text-base text-center">Order USB Build</a>
+          <a href="#demo" class="glass-3d px-8 py-4 rounded-2xl font-bold text-sm sm:text-base text-center">Test Live Terminal</a>
         </div>
       </div>
 
-      <div class="lg:col-span-5 usb-3d-stage">
-        <div class="usb-drive neo-card rounded-3xl p-6 sm:p-7 relative overflow-hidden">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-            </div>
-            <span class="mono text-[11px] text-cyan-400 bg-cyan-950/60 px-2.5 py-1 rounded-md border border-cyan-500/30">HWID: AQL-9F2X-88K1-PRO</span>
+      <!-- 3D Floating Hardware USB Visual -->
+      <div class="lg:col-span-6 relative flex flex-col items-center" style="perspective: 1200px;">
+        <div class="levitate-fast px-4 py-1.5 rounded-full glass-3d text-xs font-bold text-emerald-300 mb-3">
+          ● AES-256 RAM-Only Execution
+        </div>
+
+        <div class="levitate w-full max-w-md">
+          <!-- USB Metallic Connector -->
+          <div class="w-28 h-9 mx-auto bg-gradient-to-r from-slate-400 via-slate-100 to-slate-400 rounded-t-xl border-x border-t border-white flex items-center justify-around px-4 shadow-inner">
+            <span class="w-3.5 h-2.5 bg-slate-900 rounded-sm"></span>
+            <span class="w-3.5 h-2.5 bg-slate-900 rounded-sm"></span>
           </div>
-          <div class="space-y-3.5 mono text-xs">
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
-              <span class="text-slate-400">Core Payload</span>
-              <span class="text-emerald-400 font-semibold">● Decrypted in RAM</span>
+          <!-- USB Neon Body -->
+          <div class="glass-3d rounded-3xl p-6 sm:p-7 border-2 border-teal-300/60 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+              <div>
+                <div class="text-[11px] mono text-teal-300">HARDWARE EDITION</div>
+                <div class="text-xl font-black">AQEELOS USB PRO</div>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-teal-400/20 border border-teal-300/40 text-teal-200 mono text-xs font-bold">v4.2 AI</span>
             </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
-              <span class="text-slate-400">Hermes AI Brain</span>
-              <span class="text-cyan-400 font-semibold">Ollama + Groq Hybrid</span>
+
+            <div class="space-y-2.5 mono text-xs">
+              <div class="p-3 rounded-xl bg-black/60 border border-white/10 flex justify-between">
+                <span class="text-slate-400">Digital HWID</span>
+                <span class="text-teal-300 font-bold">AQL-98X4-PRO-2026</span>
+              </div>
+              <div class="p-3 rounded-xl bg-black/60 border border-white/10 flex justify-between">
+                <span class="text-slate-400">AI Core</span>
+                <span class="text-purple-300 font-bold">Ollama + Groq Hybrid</span>
+              </div>
+              <div class="p-3 rounded-xl bg-black/60 border border-white/10 flex justify-between">
+                <span class="text-slate-400">Remote Bridge</span>
+                <span class="text-emerald-300 font-bold">Telegram Zero-VPS</span>
+              </div>
+              <div class="p-3 rounded-xl bg-black/60 border border-white/10 flex justify-between">
+                <span class="text-slate-400">YouTube Engine</span>
+                <span class="text-amber-300 font-bold">12m Copyright Shield</span>
+              </div>
             </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
-              <span class="text-slate-400">Telegram Bridge</span>
-              <span class="text-purple-400 font-semibold">Long-Polling Active</span>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between">
-              <span class="text-slate-400">Target Storage</span>
-              <span class="text-amber-300 font-semibold">D:\AqeelOS_Media (4TB)</span>
-            </div>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-800">
-            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-2 font-semibold">Test Agent Command Preview</div>
-            <div class="flex gap-2">
-              <button onclick="setCmd('yt')" class="flex-1 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/30 text-cyan-300 text-xs font-bold transition">/ytupload</button>
-              <button onclick="setCmd('ai')" class="flex-1 py-2 rounded-lg bg-purple-500/15 hover:bg-purple-500/30 border border-purple-400/30 text-purple-300 text-xs font-bold transition">/hermes</button>
-              <button onclick="setCmd('sort')" class="flex-1 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-300 text-xs font-bold transition">/organize</button>
-            </div>
-            <p id="cmdOutput" class="mono text-[11px] text-slate-300 mt-3 p-2.5 rounded-lg bg-black/50 border border-slate-800/90">&gt; Ready: Send any command from mobile Telegram to execute on host PC.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
-  <section id="features" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-14">
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Engineered for <span class="gradient-text">Autonomous Power</span></h2>
-      <p class="text-slate-400 mt-3 text-sm sm:text-base">Every module is compiled for maximum speed, zero installation footprint, and offline-to-online resilience.</p>
+
+  <!-- Live Interactive Simulator -->
+  <section id="demo" class="py-12 px-4 sm:px-6 max-w-5xl mx-auto reveal">
+    <div class="glass-3d rounded-3xl p-6 sm:p-9">
+      <h2 class="text-2xl sm:text-3xl font-black mb-2">Live <span class="text-neon">Telegram Remote</span> Preview</h2>
+      <p class="text-slate-400 text-xs sm:text-sm mb-5">Tap any mobile command below to see the USB agent execute it live:</p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+        <button onclick="runCmd('yt')" class="p-3 rounded-xl bg-teal-400/15 hover:bg-teal-400/35 border border-teal-300/40 text-teal-200 mono text-xs font-bold transition">/yt_upload</button>
+        <button onclick="runCmd('ai')" class="p-3 rounded-xl bg-purple-500/15 hover:bg-purple-500/35 border border-purple-400/40 text-purple-200 mono text-xs font-bold transition">/hermes_ai</button>
+        <button onclick="runCmd('tb')" class="p-3 rounded-xl bg-amber-400/15 hover:bg-amber-400/35 border border-amber-300/40 text-amber-200 mono text-xs font-bold transition">/sort_4tb</button>
+        <button onclick="runCmd('sec')" class="p-3 rounded-xl bg-emerald-400/15 hover:bg-emerald-400/35 border border-emerald-300/40 text-emerald-200 mono text-xs font-bold transition">/aes_lock</button>
+      </div>
+
+      <div id="termBox" class="mono text-xs sm:text-sm p-4 rounded-2xl bg-black/80 border border-teal-400/30 text-teal-200 min-h-[95px]">
+        &gt; [Ready] Tap any button above to test how your phone controls your Windows PC...
+      </div>
     </div>
+  </section>
+  <!-- 6 Floating 3D Feature Cards -->
+  <section class="py-14 px-4 sm:px-6 max-w-7xl mx-auto">
+    <h2 class="text-3xl sm:text-5xl font-black text-center mb-12 reveal">6 Engines. <span class="text-neon">One Flash Drive.</span></h2>
 
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="neo-card tilt-card rounded-2xl p-6 space-y-3">
-        <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 font-bold mono">AI</div>
-        <h3 class="text-lg font-bold">Dual-Brain Hermes AI Core</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Prioritizes local offline <strong>Ollama (Llama 3.1)</strong> for 100% private zero-internet intelligence, and switches to ultra-fast <strong>Groq Cloud API</strong> when online.</p>
+      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
+        <span class="mono text-xs font-bold text-teal-300">01 // DUAL AI</span>
+        <h3 class="text-xl font-extrabold">Offline Ollama + Groq</h3>
+        <p class="text-slate-300 text-sm">Works 100% offline with local Llama 3.1 and switches to ultra-fast Groq Cloud when online.</p>
       </div>
 
-      <div class="neo-card tilt-card rounded-2xl p-6 space-y-3">
-        <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 font-bold mono">TG</div>
-        <h3 class="text-lg font-bold">Zero-Server Telegram Remote</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Control your Windows workstation from anywhere on mobile. Built-in long-polling eliminates paid VPS, Render, or webhook servers completely.</p>
+      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
+        <span class="mono text-xs font-bold text-purple-300">02 // ZERO SERVER</span>
+        <h3 class="text-xl font-extrabold">Telegram Mobile Control</h3>
+        <p class="text-slate-300 text-sm">No paid VPS or hosting required. Direct polling lets you run PC tasks from your phone anywhere.</p>
       </div>
 
-      <div class="neo-card tilt-card rounded-2xl p-6 space-y-3">
-        <div class="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 font-bold mono">YT</div>
-        <h3 class="text-lg font-bold">YouTube Auto-Pipeline &amp; Shield</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Automated <strong>YouTube Data API v3</strong> publishing with a <strong>12-Minute Private Copyright Shield</strong>, bundled FFmpeg processing, and auto-subscribe link injection.</p>
+      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
+        <span class="mono text-xs font-bold text-rose-300">03 // AUTO YOUTUBE</span>
+        <h3 class="text-xl font-extrabold">12-Min Copyright Shield</h3>
+        <p class="text-slate-300 text-sm">Uploads Private first for 12-minute copyright verification, merges via FFmpeg, and adds auto-subscribe links.</p>
       </div>
 
-      <div class="neo-card tilt-card rounded-2xl p-6 space-y-3">
-        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 font-bold mono">TB</div>
-        <h3 class="text-lg font-bold">7-Category Smart Drive Vault</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Auto-detects your largest 2TB–4TB drive and organizes media into <strong>Drama, Movies, WebSeries, Lifestyle, Tech, Informative,</strong> and <strong>Development Courses</strong>.</p>
+      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
+        <span class="mono text-xs font-bold text-amber-300">04 // SMART VAULT</span>
+        <h3 class="text-xl font-extrabold">7-Category TB Storage</h3>
+        <p class="text-slate-300 text-sm">Auto-detects your largest 2TB–4TB drive and sorts Drama, Movies, WebSeries, Tech &amp; Courses.</p>
       </div>
 
-      <div class="neo-card tilt-card rounded-2xl p-6 space-y-3">
-        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold mono">SEC</div>
-        <h3 class="text-lg font-bold">HWID Lock &amp; AES-256 Memory</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Bound to PC hardware and USB serial (<code class="text-cyan-300">AQL-XXXX-XXXX-XXXX</code>) with <strong>HMAC-SHA256</strong> passkeys (3D to Lifetime). Source code decrypts strictly in RAM.</p>
+      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
+        <span class="mono text-xs font-bold text-emerald-300">05 // MILITARY VAULT</span>
+        <h3 class="text-xl font-extrabold">AES-256 RAM Execution</h3>
+        <p class="text-slate-300 text-sm">Locked to USB serial + PC HWID. Code decrypts strictly in RAM—never exposed on hard drive.</p>
       </div>
 
-      <div class="neo-card tilt-card rounded-2xl p-6 space-y-3">
-        <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 font-bold mono">OS</div>
-        <h3 class="text-lg font-bold">Legacy-to-Modern Native UI</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Built with zero external DLL dependencies so it launches cleanly on <strong>Windows 8 Pro</strong>, Windows 10, and Windows 11, with an offline HTML5 Setup Portal.</p>
+      <div class="glass-3d tilt-card reveal rounded-3xl p-6 space-y-2.5">
+        <span class="mono text-xs font-bold text-sky-300">06 // UNIVERSAL OS</span>
+        <h3 class="text-xl font-extrabold">Windows 8, 10 &amp; 11 Ready</h3>
+        <p class="text-slate-300 text-sm">Zero DLL errors—runs smoothly even on older Windows 8 Pro laptops with an offline setup portal.</p>
       </div>
     </div>
   </section>
 
-  <section id="workflow" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-    <div class="neo-card rounded-3xl p-8 sm:p-12">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-center mb-10">How <span class="gradient-text">AqeelOS USB</span> Works</h2>
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="space-y-2">
-          <div class="mono text-xs text-cyan-400 font-bold">STEP 01 // PLUG IN</div>
-          <h3 class="text-lg font-bold">Insert USB &amp; Launch EXE</h3>
-          <p class="text-slate-400 text-sm">No Python, no installers, no registry clutter. Double-click <code class="text-slate-200">AqeelOS_USB_Agent.exe</code> directly from your flash drive.</p>
+  <!-- License Plans -->
+  <section id="plans" class="py-14 px-4 sm:px-6 max-w-6xl mx-auto reveal">
+    <h2 class="text-3xl sm:text-5xl font-black text-center mb-10">Activate <span class="text-neon">Your License</span></h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass-3d tilt-card rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <span class="mono text-xs text-teal-300 font-bold">TRIAL</span>
+          <h3 class="text-2xl font-black mt-1">3-Day Test Pass</h3>
+          <p class="text-slate-400 text-sm mt-2">Test full AI &amp; YouTube automation on your own USB drive.</p>
         </div>
-        <div class="space-y-2">
-          <div class="mono text-xs text-purple-400 font-bold">STEP 02 // UNLOCK</div>
-          <h3 class="text-lg font-bold">Verify Digital Passkey</h3>
-          <p class="text-slate-400 text-sm">Share your 16-character Digital ID, enter your HMAC passkey, and save your encrypted Telegram &amp; AI keys once.</p>
+        <a href="https://wa.me" target="_blank" class="mt-6 w-full py-3 rounded-xl border border-teal-300/50 text-teal-200 font-bold text-xs text-center hover:bg-teal-400/15 transition">Get 3-Day Trial</a>
+      </div>
+
+      <div class="glass-3d tilt-card rounded-3xl p-7 border-2 border-teal-300 flex flex-col justify-between">
+        <div>
+          <span class="mono text-xs text-purple-300 font-bold">MOST POPULAR</span>
+          <h3 class="text-2xl font-black mt-1">Creator Pro (6M / 1Y)</h3>
+          <p class="text-slate-300 text-sm mt-2">Full YouTube Copyright Shield, 4TB Auto-Vault &amp; priority updates.</p>
         </div>
-        <div class="space-y-2">
-          <div class="mono text-xs text-emerald-400 font-bold">STEP 03 // AUTOMATE</div>
-          <h3 class="text-lg font-bold">Command From Anywhere</h3>
-          <p class="text-slate-400 text-sm">Send tasks from your phone via Telegram—download, sort into TB storage, or auto-upload to YouTube hands-free.</p>
+        <a href="https://wa.me" target="_blank" class="btn-glow mt-6 w-full py-3.5 rounded-xl font-black text-xs text-center">Order on WhatsApp</a>
+      </div>
+
+      <div class="glass-3d tilt-card rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <span class="mono text-xs text-amber-300 font-bold">UNLIMITED</span>
+          <h3 class="text-2xl font-black mt-1">Lifetime Master USB</h3>
+          <p class="text-slate-400 text-sm mt-2">Permanent HMAC passkey + optional pre-loaded high-speed USB.</p>
         </div>
+        <a href="https://t.me" target="_blank" class="mt-6 w-full py-3 rounded-xl border border-purple-400/50 text-purple-200 font-bold text-xs text-center hover:bg-purple-500/20 transition">Message on Telegram</a>
       </div>
     </div>
   </section>
 
-  <footer id="contact" class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
-    <div class="neo-card rounded-3xl p-8 sm:p-12 space-y-6 border-cyan-400/30">
-      <h2 class="text-3xl sm:text-4xl font-extrabold">Ready to Deploy Your <span class="gradient-text">Portable AI?</span></h2>
-      <p class="text-slate-300 max-w-xl mx-auto text-sm sm:text-base">
-        Request a custom USB build or activate your Digital ID passkey (3-Day Trial, 1M, 3M, 6M, 1Y, or Lifetime License).
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-        <a href="https://wa.me" target="_blank" class="btn-neon w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-sm">
-          WhatsApp: +92 320 2080397
-        </a>
-        <a href="https://t.me" target="_blank" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-bold text-sm border border-purple-400/40 bg-purple-500/10 hover:bg-purple-500/20 text-purple-200 transition">
-          Telegram: @AqeelOS_Support
-        </a>
-      </div>
-      <div class="pt-6 border-t border-slate-800/80 text-xs text-slate-500">
-        © 2026 AqeelOS USB Agent — Engineered by Aqeel Gill &bull; AES-256 Encrypted &bull; Zero-Footprint Portable Architecture
-      </div>
-    </div>
+  <footer class="py-10 px-4 text-center text-xs text-slate-400 border-t border-white/10">
+    <p class="font-bold text-white text-sm mb-1">AqeelOS USB Agent — Engineered by Aqeel Gill</p>
+    <p>WhatsApp: +92 320 2080397 &bull; Telegram: @AqeelOS_Support</p>
   </footer>
 
   <script>
-    function setCmd(type) {
-      const out = document.getElementById('cmdOutput');
-      if (type === 'yt') {
-        out.innerHTML = '&gt; [YT Pipeline] Rendering via FFmpeg -&gt; Uploading Private (12m Copyright Shield active)...';
-      } else if (type === 'ai') {
-        out.innerHTML = '&gt; [Hermes Core] Offline Ollama detected -&gt; Executing autonomous workflow locally...';
-      } else {
-        out.innerHTML = '&gt; [Storage Vault] Largest 4TB drive mounted -&gt; Sorted into 7 media categories.';
-      }
+    function runCmd(c) {
+      const t = document.getElementById('termBox');
+      const m = {
+        yt: '&gt; [Telegram] /yt_upload -&gt; FFmpeg rendering complete -&gt; Uploaded Private (12-Min Copyright Shield ON).',
+        ai: '&gt; [Telegram] /hermes_ai -&gt; Local Ollama active -&gt; Viral script, hook &amp; SEO tags generated offline.',
+        tb: '&gt; [Telegram] /sort_4tb -&gt; Drive D:\\ (4TB) scanned -&gt; 24 videos sorted into Tech, Drama &amp; Courses.',
+        sec: '&gt; [Security] USB Serial + PC HWID verified -&gt; AES-256 payload running 100% in volatile RAM.'
+      };
+      t.innerHTML = m[c];
     }
 
-    document.querySelectorAll('.tilt-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    document.querySelectorAll('.tilt-card').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-6px)`;
       });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = 'perspective(800px) rotateY(0) rotateX(0) translateY(0)';
       });
     });
+
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   </script>
 </body>
 </html>
