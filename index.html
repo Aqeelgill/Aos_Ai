@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AqeelOS — Autonomous USB AI</title>
+  <title>AqeelOS — Autonomous USB AI Workstation</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -27,8 +27,8 @@
       position: fixed; border-radius: 50%; filter: blur(100px); z-index: -2; pointer-events: none;
       animation: drift 9s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 280px; height: 280px; background: rgba(0, 245, 212, 0.26); top: -60px; left: -60px; }
-    .orb-2 { width: 320px; height: 320px; background: rgba(168, 85, 247, 0.28); bottom: -80px; right: -60px; animation-delay: -4s; }
+    .orb-1 { width: 290px; height: 290px; background: rgba(0, 245, 212, 0.26); top: -60px; left: -60px; }
+    .orb-2 { width: 330px; height: 330px; background: rgba(168, 85, 247, 0.28); bottom: -80px; right: -60px; animation-delay: -4s; }
     @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(28px, -25px) scale(1.15); }
@@ -48,7 +48,7 @@
     header { position: sticky; top: 12px; z-index: 50; padding: 0 14px; }
     .nav-shell {
       max-width: 1090px; margin: 0 auto;
-      background: rgba(10, 16, 36, 0.85);
+      background: rgba(10, 16, 36, 0.86);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(0, 245, 212, 0.3);
       border-radius: 18px; padding: 12px 18px;
@@ -56,7 +56,7 @@
     }
     .nav-top { display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 900; font-size: 1.15rem; }
-    .nav-links { display: none; gap: 24px; align-items: center; }
+    .nav-links { display: none; gap: 22px; align-items: center; }
     .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: color 0.2s; }
     .nav-links a:hover { color: #00f5d4; }
     .menu-toggle {
@@ -89,7 +89,7 @@
       padding: 13px 24px; border-radius: 14px; color: #e2e8f0;
       background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(0, 245, 212, 0.35);
     }
-    /* Hero & 3D Floating USB */
+        /* Hero & 3D Floating USB */
     .hero { padding: 48px 0 38px; display: grid; grid-template-columns: 1fr; gap: 38px; align-items: center; }
     @media (min-width: 900px) { .hero { grid-template-columns: 1.1fr 0.9fr; padding: 70px 0 52px; } }
     .badge {
@@ -105,6 +105,7 @@
     }
     .hero-p { color: #cbd5e1; font-size: 1rem; margin-bottom: 24px; max-width: 530px; }
     .btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .dl-meta { margin-top: 12px; font-size: 0.76rem; color: #94a3b8; }
 
     .usb-stage { perspective: 1100px; display: flex; justify-content: center; }
     .usb-float { width: 100%; max-width: 395px; animation: levitate 4.8s ease-in-out infinite; }
@@ -162,7 +163,7 @@
     .plan-featured { border: 2px solid #00f5d4; box-shadow: 0 0 38px rgba(0, 245, 212, 0.22); }
     .full-btn { display: block; text-align: center; margin-top: 18px; width: 100%; }
 
-    /* Contact Us Box */
+    /* Direct Call Contact Box */
     .contact-card { max-width: 720px; margin: 0 auto; text-align: center; border: 1.5px solid rgba(0, 245, 212, 0.45); }
     .num-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 22px 0; }
     @media (min-width: 600px) { .num-grid { grid-template-columns: 1fr 1fr; } }
@@ -202,19 +203,21 @@
           <a href="#features">Features</a>
           <a href="#demo">Live Demo</a>
           <a href="#plans">Licenses</a>
-          <a href="#contact" class="btn-neon" style="padding: 8px 16px; font-size: 0.8rem; color:#020617;">Contact Us</a>
+          <a href="#contact">Contact Us</a>
+          <a href="https://github.com/Aqeelgill/Aos_Ai/releases/download/v1.0/AqeelOS_USB_Agent.exe" class="btn-neon" style="padding: 8px 16px; font-size: 0.8rem; color:#020617;">Download .EXE</a>
         </nav>
         <button class="menu-toggle" onclick="toggleNav()" aria-label="Menu">☰</button>
       </div>
       <div id="mobileMenu" class="mobile-drawer">
+        <a href="https://github.com/Aqeelgill/Aos_Ai/releases/download/v1.0/AqeelOS_USB_Agent.exe" style="color:#00f5d4;">⬇ Download .EXE (38.5 MB)</a>
         <a href="#features" onclick="toggleNav()">3D Features</a>
         <a href="#demo" onclick="toggleNav()">Live Agent Preview</a>
         <a href="#plans" onclick="toggleNav()">License Tiers</a>
-        <a href="#contact" onclick="toggleNav()" style="color:#00f5d4;">Contact Us (Direct Call)</a>
+        <a href="#contact" onclick="toggleNav()">Contact Us (Direct Call)</a>
       </div>
     </div>
   </header>
-  <main class="container">
+    <main class="container">
     <section class="hero">
       <div>
         <div class="badge"><span class="dot"></span> PLUG &amp; PLAY AUTONOMOUS AI USB</div>
@@ -223,9 +226,10 @@
           Plug into any Windows 8, 10, or 11 PC and launch <strong>Hermes Offline+Cloud AI</strong>, <strong>Mobile Telegram Remote</strong>, and <strong>12-Min YouTube Copyright Shield</strong>—protected by AES-256 RAM security.
         </p>
         <div class="btn-group">
-          <a href="#contact" class="btn-neon">Direct Call Order</a>
-          <a href="#demo" class="btn-outline">Test Live Terminal</a>
+          <a href="https://github.com/Aqeelgill/Aos_Ai/releases/download/v1.0/AqeelOS_USB_Agent.exe" class="btn-neon">Download .EXE (38.5 MB)</a>
+          <a href="#contact" class="btn-outline">Get Activation Key</a>
         </div>
+        <div class="dl-meta mono">v1.0 Official Release &bull; Windows 8 / 10 / 11 (64-Bit) &bull; Direct 1-Click Download</div>
       </div>
 
       <div class="usb-stage">
@@ -237,7 +241,7 @@
                 <div class="mono" style="font-size:0.68rem; color:#00f5d4;">HARDWARE EDITION</div>
                 <div style="font-weight:900; font-size:1.15rem;">AQEELOS USB PRO</div>
               </div>
-              <span class="mono" style="padding:4px 10px; border-radius:8px; background:rgba(0,245,212,0.16); color:#5eead4; font-size:0.75rem; font-weight:700;">v4.2 AI</span>
+              <span class="mono" style="padding:4px 10px; border-radius:8px; background:rgba(0,245,212,0.16); color:#5eead4; font-size:0.75rem; font-weight:700;">v1.0 EXE</span>
             </div>
             <div class="spec-row mono"><span style="color:#94a3b8;">Digital HWID</span><span style="color:#00f5d4; font-weight:700;">AQL-98X4-PRO-2026</span></div>
             <div class="spec-row mono"><span style="color:#94a3b8;">AI Core</span><span style="color:#c084fc; font-weight:700;">Ollama + Groq Hybrid</span></div>
@@ -303,7 +307,7 @@
 
     <section id="plans" class="section">
       <h2 class="sec-title">Activate <span class="grad">Your License</span></h2>
-      <p class="sec-sub">Instant HMAC-SHA256 Digital Passkey activation for your USB Digital ID.</p>
+      <p class="sec-sub">Download the .EXE, copy to your USB drive, and call us with your Digital ID to unlock.</p>
       <div class="grid-3">
         <div class="glass-card">
           <span class="tag mono">TRIAL</span>
