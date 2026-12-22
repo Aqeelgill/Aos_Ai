@@ -1,17 +1,14 @@
 (function () {
-  // Apne Render backend ka sahi URL yahan confirm karein
-  const API_URL = "https://onrender.com";
+  const API_URL = "https://aos-steam.onrender.com/api/chat";
   const STORAGE_KEY = "aos_pc_chat_history";
   const SESSION_KEY = "aos_pc_session_id";
 
-  // Step 3: Unique Session ID (page refresh par bhi same rahega)
   let sessionId = localStorage.getItem(SESSION_KEY);
   if (!sessionId) {
     sessionId = "web_" + Date.now() + "_" + Math.random().toString(36).substring(2, 8);
     localStorage.setItem(SESSION_KEY, sessionId);
   }
 
-  // Widget UI (Toggle Button + Chat Window)
   const wrapper = document.createElement("div");
   wrapper.innerHTML = `
     <button id="aos-toggle-btn" style="position:fixed; bottom:20px; right:20px; background:#2563eb; color:#fff; border:none; border-radius:50px; padding:12px 20px; font-size:15px; font-weight:bold; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.3); z-index:9998; font-family:sans-serif;">
@@ -48,7 +45,6 @@
   const inputEl = document.getElementById("aos-input");
   const sendBtn = document.getElementById("aos-send-btn");
 
-  // Purani chat history load karein
   let chatHistory = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
   if (chatHistory.length === 0) {
     chatHistory.push({
@@ -97,7 +93,6 @@
     inputEl.disabled = true;
     sendBtn.disabled = true;
 
-    // Typing indicator
     const typingEl = document.createElement("div");
     typingEl.textContent = "Hermes soch raha hai...";
     typingEl.style.fontSize = "12px";
@@ -131,7 +126,6 @@
     }
   }
 
-  // Events
   toggleBtn.addEventListener("click", () => {
     const isHidden = chatBox.style.display === "none";
     chatBox.style.display = isHidden ? "flex" : "none";
